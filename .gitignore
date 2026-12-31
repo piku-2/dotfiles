@@ -1,0 +1,95 @@
+# ============================================================================
+# .gitignore for public Omarchy 4 dotfiles repository
+# ============================================================================
+# Security policy: NEVER commit keys, credentials, auth caches, browser
+# profiles, shell history, personal notes/vaults, or Mozc learning/history DBs.
+# ============================================================================
+
+# --- SSH / GPG keys ---
+.ssh/
+.gnupg/
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.pem
+*.key
+*.p12
+*.pfx
+*.gpg
+*.asc
+
+# --- API keys, tokens, credentials, auth caches ---
+.env
+.env.*
+*.secret
+*secret*
+*credential*
+*credentials*
+*token*
+*tokens*
+*password*
+*passwd*
+*keyring*
+.netrc
+.authinfo*
+gh/hosts.yml
+.config/gh/hosts.yml
+**/gh/hosts.yml
+
+# --- Shell & REPL history ---
+.bash_history
+.zsh_history
+.python_history
+.node_repl_history
+.lesshst
+.wget-hsts
+
+# --- Browser profiles, cookies, history ---
+BraveSoftware/
+chromium/
+google-chrome*/
+microsoft-edge*/
+mozilla/
+*Cookies*
+*Login Data*
+*Web Data*
+
+# --- Personal notes / Obsidian vaults / logs ---
+obsidian/
+*.log
+
+# --- Mozc runtime, learning, history, encryption key, IPC ---
+# Only config1.db is allowed in mozc/.config/mozc/
+**/.config/mozc/.history.db
+**/.config/mozc/.encrypt_key.db
+**/.config/mozc/boundary.db
+**/.config/mozc/segment.db
+**/.config/mozc/.server.lock
+**/.config/mozc/.session.ipc
+**/.config/mozc/*.old
+
+# --- Fcitx5 auto-generated layout cache ---
+**/.config/fcitx5/conf/cached_layouts
+
+# --- Omarchy runtime / generated theme outputs / locks ---
+**/.config/omarchy/themed/
+**/.config/omarchy/defaults/*.lock
+
+# --- Caches, temporary files, backups, editors ---
+*.bak
+*.bak.*
+*.orig
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.cache/
+tmp/
+
+# --- Separately managed repos (~/config/) ---
+# nvim and tmux are maintained in ~/config/ (piku-2/config) for 42 Tokyo compatibility.
+**/.config/nvim/
+**/.config/tmux/

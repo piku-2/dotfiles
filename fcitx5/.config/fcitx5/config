@@ -1,0 +1,32 @@
+# ============================================================================
+# Fcitx5 input method configuration (Omarchy 4 + Mozc)
+# ============================================================================
+# Managed by: ~/dotfiles (GNU Stow package: fcitx5)
+# Note:
+#   - Desktop IM toggle is bound to SUPER + SPACE in ~/.config/hypr/bindings.lua
+#     (swapped from Omarchy default SUPER + I).
+#   - Leave Ctrl+Space free for tmux/Herdr prefix.
+#   - Mozc half-width space setting is in ~/.config/mozc/config1.db (mozc pkg).
+# ============================================================================
+
+# Omarchy binds Super+I. Leave Ctrl+Space to tmux/Herdr and other Super keys to the desktop.
+[Hotkey/TriggerKeys]
+0=Zenkaku_Hankaku
+1=Hangul
+
+[Hotkey/ActivateKeys]
+0=Henkan
+
+[Hotkey/DeactivateKeys]
+0=Muhenkan
+
+# A lone Shift leaves an engine like Pinyin for Latin input and returns to it.
+[Hotkey/AltTriggerKeys]
+0=Shift_L
+
+[Hotkey/EnumerateGroupForwardKeys]
+
+[Hotkey/EnumerateGroupBackwardKeys]
+
+[Behavior]
+ActiveByDefault=False

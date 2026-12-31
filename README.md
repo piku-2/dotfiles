@@ -67,10 +67,10 @@ Because this repository is designed to be **public**, the following categories a
 ## Summary of Changes from Omarchy 4 Defaults
 
 1. **Hyprland keybindings (`~/.config/hypr/bindings.lua`)**:
-   - Swapped **only** `SUPER + SPACE` and `SUPER + I`:
-     - `SUPER + SPACE` → Switch input language (`omarchy-input-method cycle`)
-     - `SUPER + I` → Omarchy menu (`{ menu = "root" }`)
-   - All other Omarchy default bindings (including `SUPER+SHIFT+SPACE`, `SUPER+CTRL+SPACE`, `SUPER+ALT+SPACE`, `SUPER+SHIFT+I`, `SUPER+CTRL+I`, and arrow-key navigation without Vim `h/j/k/l` remap) remain untouched.
+   - `SUPER + SPACE` → Switch input language (`omarchy-input-method cycle`, default was Omarchy menu)
+   - `SUPER + D` → Omarchy menu (`{ menu = "root" }`, default was unbound)
+   - `SUPER + I` → Unbound (default was Switch input language)
+   - All other Omarchy default bindings (including `CTRL+SPACE`, `SUPER+SHIFT+SPACE`, `SUPER+CTRL+SPACE`, `SUPER+ALT+SPACE`, `SUPER+SHIFT+I`, `SUPER+CTRL+I`, and arrow-key navigation without Vim `h/j/k/l` remap) remain untouched.
 2. **Hyprland input (`~/.config/hypr/input.lua`)**:
    - Touchpad `natural_scroll = true`.
 3. **Default terminal (`ghostty`)**:

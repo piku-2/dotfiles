@@ -8,13 +8,11 @@ Each top-level package directory mirrors `$HOME` and is linked with `stow --no-f
 
 | Package | Target Path(s) | Purpose |
 | --- | --- | --- |
-| `bash` | `~/.bashrc`, `~/.bash_profile` | Bash interactive/login shell (stays on `bash`, no `zsh`) |
 | `hypr` | `~/.config/hypr/*` | Hyprland Lua overrides (`bindings.lua`, `input.lua`, etc.) |
 | `ghostty` | `~/.config/ghostty/config` | Ghostty terminal config (default terminal) |
 | `fcitx5` | `~/.config/fcitx5/{config,profile,conf/*}` | Fcitx5 IM config (excludes auto-generated `cached_layouts`) |
 | `mozc` | `~/.config/mozc/config1.db` | Mozc config forcing half-width space (excludes history/key DBs) |
 | `omarchy` | `~/.config/omarchy/{shell.json,shell.toml,keyboard-layouts,extensions/omarchy-menu.jsonc}` | Omarchy shell bar/dock/idle, font scale, menu extensions |
-| `starship` | `~/.config/starship.toml` | Starship prompt |
 | `btop` | `~/.config/btop/btop.conf` | btop resource monitor |
 | `git` | `~/.config/git/config` | Git aliases and workflow defaults (GitHub noreply email) |
 | `xdg` | `~/.config/{xdg-terminals.list,chrome-flags.conf,chromium-flags.conf,environment.d/*}` | Default terminal list & browser Wayland flags |
@@ -30,10 +28,10 @@ Helper scripts (not stowed):
 cd ~/dotfiles
 
 # Dry-run first
-stow -n -v --no-folding -t ~ bash hypr ghostty fcitx5 mozc omarchy starship btop git xdg
+stow -n -v --no-folding -t ~ hypr ghostty fcitx5 mozc omarchy btop git xdg
 
 # Apply all packages
-stow --no-folding -t ~ bash hypr ghostty fcitx5 mozc omarchy starship btop git xdg
+stow --no-folding -t ~ hypr ghostty fcitx5 mozc omarchy btop git xdg
 
 # Apply a single package
 stow --no-folding -t ~ hypr
@@ -48,9 +46,9 @@ After updating Hyprland configs:
 hyprctl reload && hyprctl configerrors
 ```
 
-## Why `~/config/` (`nvim`, `tmux`) Is Kept Separate
+## Why `~/config/` (`nvim`, `tmux`, `bash`, `starship`) Is Kept Separate
 
-`nvim` and `tmux` are maintained in a separate repository (`~/config/`, `piku-2/config`) because they are shared with the **42 Tokyo** cluster environment. They are symlinked directly from `~/config/` (`~/.config/nvim`, `~/.config/tmux`) and are intentionally excluded from `~/dotfiles` to avoid duplication or conflicts.
+Cross-environment CLI configurations (`nvim`, `tmux`, `bash`, `starship`) are maintained in a separate repository (`~/config/`, [`piku-2/config`](https://github.com/piku-2/config)) because they are shared across **42 Tokyo**, the home server, and Omarchy. `bash` and `starship` were migrated from `~/dotfiles` to `~/config` so that `~/dotfiles` contains only Omarchy-specific settings.
 
 ## Intentionally Excluded Files (Public Repository Safety)
 
@@ -78,4 +76,4 @@ Because this repository is designed to be **public**, the following categories a
 4. **Mozc half-width space (`~/.config/mozc/config1.db`)**:
    - `space_character_form = FUNDAMENTAL_HALF_WIDTH` (always inserts half-width space even in Japanese input mode).
 5. **Shell**:
-   - Kept on `bash` (no `zsh` migration).
+   - Kept on `bash` (no `zsh` migration); `bash` and `starship` configs are managed in `~/config/` (`piku-2/config`).
